@@ -1,65 +1,107 @@
+"use client";
+import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Fade, Slide } from "react-awesome-reveal";
 
 export default function Home() {
+  const slides = [
+    "/images/carousel/25-off.png",
+    "/images/carousel/banner-3.png",
+  ];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndex((i) => (i + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(id);
+  }, [slides.length]);
+
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="w-full">
+      <section className="relative w-full bg-white overflow-hidden h-[77vh] sm:h-[95vh] md:h-[103vh] lg:h-[103vh] xl:h-[103vh]">
+        {slides.map((src, i) => (
+          <div
+            key={src}
+            className={`absolute inset-0 bg-no-repeat bg-bottom bg-cover w-full transition-opacity duration-700 ${index === i ? "opacity-100" : "opacity-0"}`}
+            style={{ backgroundImage: `url(${src})` }}
+            aria-label="Carousel slide"
+            role="img"
+          />
+        ))}
+        <div className="absolute inset-x-0 md:top-0 -top-6 h-24 sm:h-28 md:h-32 z-10 pointer-events-none">
+          <Image src="/shape-1.png" alt="" fill sizes="100vw" className="object-cover object-top" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <div className="absolute inset-y-0 left-0 z-20 w-full">
+          <div className="h-full flex items-center">
+            <div className="mx-auto max-w-6xl px-4 md:px-6 w-full">
+              {index === 0 ? (
+                <div className="max-w-sm" key={`overlay-${index}`}>
+                  <Fade duration={1600}>
+                    <Slide direction="up" duration={1600}>
+                      <h2 className="font-inter text-background font-extrabold leading-tight text-3xl sm:text-4xl md:text-5xl">Limited Time Price Drop</h2>
+                    </Slide>
+                  </Fade>
+                  <Fade duration={1600} delay={500}>
+                    <Slide direction="up" duration={1600}>
+                      <p className="mt-4 text-background/80 font-medium text-lg">
+                        Act now, and claim your discount on <span className="text-blue-600 font-semibold">SimPure</span> water filtration systems and qualify for a home water test.
+                      </p>
+                    </Slide>
+                  </Fade>
+                  <Fade duration={1600} delay={1000}>
+                    <Slide direction="up" duration={1600}>
+                      <Link href="/contact" className="inline-block mt-6 rounded-full bg-blue-600 text-white px-5 py-2.5 font-semibold hover:bg-blue-700">
+                        Get Quote!
+                      </Link>
+                    </Slide>
+                  </Fade>
+                </div>
+              ) : (
+                <div className="max-w-sm" key={`overlay-${index}`}>
+                  <Fade duration={1600}>
+                    <Slide direction="up" duration={1600}>
+                      <h2 className="font-inter text-background font-extrabold leading-tight text-3xl sm:text-4xl md:text-5xl">Give Your Family the Gift of Life</h2>
+                    </Slide>
+                  </Fade>
+                  <Fade duration={1600} delay={500}>
+                    <Slide direction="up" duration={1600}>
+                      <p className="mt-4 text-background/80 font-medium text-lg">
+                        Imagine your child filling a glass of delicious water right from your kitchen faucet - for about the price of bottled water!
+                      </p>
+                    </Slide>
+                  </Fade>
+                  <Fade duration={1600} delay={1000}>
+                    <Slide direction="up" duration={1600}>
+                      <Link href="/about" className="inline-block mt-6 rounded-full bg-blue-600 text-white px-5 py-2.5 font-semibold hover:bg-blue-700">
+                        About Us
+                      </Link>
+                    </Slide>
+                  </Fade>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-4 md:bottom-6 flex items-center justify-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Go to slide ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-2.5 w-2.5 rounded-full ${index === i ? "bg-white" : "bg-white/50"}`}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="w-full h-screen bg-white">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 w-full">
+          To Follow
+        </div>
+      </section>
+    </main>
   );
 }
